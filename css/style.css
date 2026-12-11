@@ -1,0 +1,1208 @@
+/* =========================================================================
+   WEDDING INVITATION - STYLES
+   ========================================================================= */
+
+:root {
+  --color-bg: #FBF3E6;
+  --color-card: #FFFDF9;
+  --color-primary: #C1440E;      /* terracotta / orange-red */
+  --color-primary-dark: #7A1F2B; /* deep maroon */
+  --color-primary-light: #E86A3A;
+  --color-gold: #B9902F;
+  --color-gold-light: #E8C874;
+  --color-gold-soft: #F1DFAE;
+  --color-text: #3B2A1E;
+  --color-text-soft: #7A6753;
+  --color-line: #E7D6BC;
+
+  --font-script: 'Dancing Script', cursive;
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Cormorant Garamond', serif;
+
+  --frame-max-width: 480px;
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 20% 10%, #f6e4c8 0%, transparent 55%),
+    radial-gradient(circle at 85% 90%, #e9c9b0 0%, transparent 55%),
+    linear-gradient(160deg, #efe0c8 0%, #d9c3a1 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+button { font-family: inherit; }
+
+.script { font-family: var(--font-script); font-weight: 600; }
+
+/* ---------------------------------------------------------------------
+   APP FRAME - the "invitation card". Full-bleed on mobile, a centered
+   phone-like card on wider screens. It is the scroll container, which
+   lets floating buttons (audio toggle) stay fixed to the CARD rather
+   than the browser window.
+   --------------------------------------------------------------------- */
+.app-frame {
+  position: relative;
+  max-width: var(--frame-max-width);
+  margin: 0 auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--color-bg);
+  transform: translateZ(0); /* establishes containing block for fixed children */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.app-frame.locked { overflow: hidden; }
+
+@media (min-width: 560px) {
+  .app-frame {
+    margin-top: 22px;
+    margin-bottom: 22px;
+    height: calc(100dvh - 44px);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 40px 90px -20px rgba(50, 20, 10, .45), 0 0 0 8px #fffdf9;
+  }
+}
+
+/* scrollbar (desktop cosmetic) */
+.app-frame::-webkit-scrollbar { width: 6px; }
+.app-frame::-webkit-scrollbar-thumb { background: var(--color-gold-soft); border-radius: 6px; }
+
+/* ---------------------------------------------------------------------
+   FLOATING PETALS
+   --------------------------------------------------------------------- */
+.petal-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+.petal {
+  position: absolute;
+  top: -8%;
+  width: 10px;
+  height: 14px;
+  background: linear-gradient(160deg, var(--color-gold-light), var(--color-primary-light));
+  border-radius: 0 60% 0 60%;
+  opacity: .55;
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+@keyframes petalFall {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: .6; }
+  90%  { opacity: .5; }
+  100% { transform: translate3d(var(--drift, 30px), 120vh, 0) rotate(340deg); opacity: 0; }
+}
+
+/* ---------------------------------------------------------------------
+   DECORATIVE CORNERS (cover)
+   --------------------------------------------------------------------- */
+.corner {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 2px solid var(--color-gold);
+  opacity: .55;
+  pointer-events: none;
+}
+.corner-tl { top: 18px; left: 18px; border-right: none; border-bottom: none; }
+.corner-tr { top: 18px; right: 18px; border-left: none; border-bottom: none; }
+.corner-bl { bottom: 18px; left: 18px; border-right: none; border-top: none; }
+.corner-br { bottom: 18px; right: 18px; border-left: none; border-top: none; }
+
+/* ---------------------------------------------------------------------
+   COVER (wax seal splash)
+   --------------------------------------------------------------------- */
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 56px 28px 40px;
+  text-align: center;
+  background: linear-gradient(155deg, #C1440E 0%, #7A1F2B 100%);
+  color: #fdf3e3;
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.cover.is-hiding { opacity: 0; transform: scale(1.04); pointer-events: none; }
+
+.cover-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.deity-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  max-width: 320px;
+}
+
+.deity-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 84px;
+}
+
+.deity-photo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,.4));
+}
+
+.deity-shlok {
+  margin: 0;
+  font-size: .72rem;
+  line-height: 1.3;
+  color: #fbe6b8;
+  text-shadow: 0 1px 4px rgba(0,0,0,.5);
+}
+
+.cover-invite {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  font-style: italic;
+  max-width: 32ch;
+  margin: 0;
+  text-shadow: 0 2px 6px rgba(0,0,0,.45);
+}
+
+.seal-wrap { position: relative; width: clamp(270px, 84vw, 380px); height: clamp(270px, 84vw, 380px); }
+
+/* soft white glow, centered exactly on the seal itself (not the whole
+   cover), so it always lines up with the logo regardless of layout */
+.seal-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -26%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8ec 0%, rgba(255,246,230,.6) 45%, transparent 72%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.seal-btn {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  animation: sealPulse 2.6s ease-in-out infinite;
+}
+.seal-btn:focus-visible { outline: 2px solid #fff; outline-offset: 6px; border-radius: 50%; }
+
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+.seal-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* the slow rotation is driven from script.js (see spinSealRing), not a CSS
+     animation, so it still turns when the phone asks for reduced motion */
+}
+.seal-ring-text {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  fill: #fff0c4;
+  /* a thin stroke fattens the glyphs further (Cinzel only ships up to 600) */
+  stroke: #fff0c4;
+  stroke-width: .5px;
+  paint-order: stroke fill;
+}
+
+.seal-face {
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.seal-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.4));
+}
+
+.cover-tag {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+  margin: 0;
+  color: #fbe6b8;
+  text-shadow: 0 2px 6px rgba(0,0,0,.45);
+}
+
+/* seal tap animation */
+.seal-btn.is-cracking { animation: none; }
+.seal-btn.is-cracking .seal-face {
+  animation: sealOpen .7s var(--ease) forwards;
+}
+.seal-btn.is-cracking .seal-ring {
+  animation: sealRingOut .7s var(--ease) forwards;
+}
+@keyframes sealOpen {
+  0% { transform: scale(1); opacity: 1; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes sealRingOut {
+  to { transform: scale(1.6) rotate(60deg); opacity: 0; }
+}
+
+.spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-gold-light);
+  pointer-events: none;
+  animation: sparkBurst .8s var(--ease) forwards;
+}
+@keyframes sparkBurst {
+  to {
+    transform: translate(var(--sx), var(--sy)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   NAME SPLASH
+   --------------------------------------------------------------------- */
+.name-splash {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 60px 26px;
+  text-align: center;
+  color: #fdf3e3;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255,244,222,.16) 0%, transparent 55%),
+    repeating-linear-gradient(45deg, rgba(232,196,116,.16) 0 1.5px, transparent 1.5px 24px),
+    repeating-linear-gradient(-45deg, rgba(232,196,116,.16) 0 1.5px, transparent 1.5px 24px),
+    linear-gradient(165deg, #D9683B 0%, #A32E1E 45%, #5E1420 100%);
+  animation: fadeIn .8s var(--ease);
+}
+.name-splash.is-hiding { animation: fadeOut .6s var(--ease) forwards; pointer-events: none; }
+/* belt-and-suspenders: `.name-splash`/`.cover` set `display:flex`, which
+   (being an author rule) overrides the browser's default `[hidden]{
+   display:none}` UA rule - so setting the `hidden` attribute via JS
+   doesn't actually remove them from layout/hit-testing on its own. That
+   left an invisible, still-clickable name-splash sitting over the top of
+   the page after the intro finished, silently swallowing clicks on
+   anything underneath it at the same screen position (e.g. the fixed
+   audio-toggle button). pointer-events:none above covers the fade-out
+   transition; this covers the final resting state. */
+.cover[hidden], .name-splash[hidden] { display: none; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { to { opacity: 0; } }
+
+.rj-arch {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(78%, 300px);
+  color: var(--color-gold-light);
+  opacity: .8;
+}
+.rj-arch-top { top: 26px; }
+.rj-arch-bottom { bottom: 26px; transform: translateX(-50%) rotate(180deg); }
+
+.name-splash-title {
+  font-family: var(--font-script);
+  font-size: 3.1rem;
+  line-height: 1.15;
+  margin: 0;
+  color: #fbe6b8;
+  background: linear-gradient(120deg, var(--color-gold-light) 0%, #fff3da 45%, var(--color-gold-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 18px rgba(0,0,0,.25);
+}
+.name-splash-title em { font-family: Arial, Helvetica, sans-serif; font-style: normal; font-weight: 400; display: block; font-size: 1.6rem; color: var(--color-gold-light); -webkit-text-fill-color: var(--color-gold-light); }
+.name-splash-date {
+  font-family: var(--font-display);
+  letter-spacing: 2px;
+  font-size: .95rem;
+  color: #f1dfc0;
+}
+
+/* ---------------------------------------------------------------------
+   MAIN CONTENT
+   --------------------------------------------------------------------- */
+.main-content { position: relative; z-index: 1; }
+
+.section {
+  position: relative;
+  padding: 64px 26px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.section.in-view { opacity: 1; transform: translateY(0); }
+
+/* diya ornament between sections (in place of the old plain line) */
+.section::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 200px;
+  height: 28px;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 28'%3E%3Cdefs%3E%3ClinearGradient id='l' gradientUnits='userSpaceOnUse' x1='6' x2='74'%3E%3Cstop offset='0' stop-color='%23B9902F' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23B9902F'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' gradientUnits='userSpaceOnUse' x1='194' x2='126'%3E%3Cstop offset='0' stop-color='%23B9902F' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23B9902F'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F6B21B'/%3E%3Cstop offset='1' stop-color='%23E0560E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 20 H74' stroke='url(%23l)' stroke-width='1.2'/%3E%3Cpath d='M126 20 H194' stroke='url(%23r)' stroke-width='1.2'/%3E%3Ccircle cx='79' cy='20' r='1.6' fill='%23B9902F'/%3E%3Ccircle cx='121' cy='20' r='1.6' fill='%23B9902F'/%3E%3Ccircle cx='100' cy='10' r='8' fill='%23F6B21B' opacity='.18'/%3E%3Cpath d='M100 2 C104.5 7 104.5 12 100 14.5 C95.5 12 95.5 7 100 2 Z' fill='url(%23f)'/%3E%3Cpath d='M100 7 C102 9.5 102 12 100 13.5 C98 12 98 9.5 100 7 Z' fill='%23FFF1B8'/%3E%3Cpath d='M86 17 C88 26 112 26 114 17 Z' fill='%23B5561C'/%3E%3Cpath d='M112 17 L119 14.5 L115 19 Z' fill='%23B5561C'/%3E%3Cpath d='M85 17 H115' stroke='%23D4A63A' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M92 21.5 H108' stroke='%23D4A63A' stroke-width='.8' stroke-dasharray='1.5 2'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+.section:last-child::after { display: none; }
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: .72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 6px;
+}
+.section-title {
+  font-size: 2.4rem;
+  color: var(--color-primary);
+  margin: 0 0 8px;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 16px;
+  margin: 12px auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cdefs%3E%3ClinearGradient id='l' gradientUnits='userSpaceOnUse' x1='4' x2='40'%3E%3Cstop offset='0' stop-color='%23B9902F' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23B9902F'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' gradientUnits='userSpaceOnUse' x1='116' x2='80'%3E%3Cstop offset='0' stop-color='%23B9902F' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23B9902F'/%3E%3C/linearGradient%3E%3Cg id='p'%3E%3Cpath d='M0 3.6 C-2.2 3.6 -3.6 2 -3.6 0 C-3.6 -2.6 -1.4 -4 1 -4 C4.5 -4 7 -1.5 9.5 -5.5 C9.5 0 6 3.6 0 3.6 Z' fill='%23B9902F'/%3E%3Ccircle cx='-0.6' cy='-0.2' r='1.3' fill='%23FBF3E6'/%3E%3C/g%3E%3C/defs%3E%3Cpath d='M4 8 H40' stroke='url(%23l)' stroke-width='1.2'/%3E%3Cpath d='M80 8 H116' stroke='url(%23r)' stroke-width='1.2'/%3E%3Cuse href='%23p' transform='translate(66 8.5)'/%3E%3Cuse href='%23p' transform='translate(54 8.5) scale(-1 1)'/%3E%3Cpath d='M60 4.5 L63 8 L60 11.5 L57 8 Z' fill='%23C1440E'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- Marigold toran across the top ---------- */
+.toran {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 2;
+  pointer-events: none;
+  line-height: 0;
+  filter: drop-shadow(0 3px 3px rgba(90,30,10,.18));
+}
+.toran svg { width: 100%; height: auto; display: block; overflow: visible; }
+.toran-strand { animation: toranSway 4.4s ease-in-out infinite; }
+@keyframes toranSway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50%      { transform: rotate(2.2deg); }
+}
+
+/* ---------- Hero ---------- */
+/* toran height = frame width x 92/480, plus breathing room below it */
+.hero-section { padding-top: calc(min(100vw, var(--frame-max-width)) * .19 + 30px); }
+.ganesh-icon { width: 92px; margin: 0 auto 8px; filter: drop-shadow(0 4px 10px rgba(122,31,43,.25)); }
+.shlok { font-size: .95rem; letter-spacing: 1px; color: var(--color-text-soft); margin: 0 0 22px; }
+
+.couple-block { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.couple-name { font-size: 2.6rem; color: var(--color-primary-dark); margin: 6px 0 2px; }
+.couple-parent { margin: 0; font-size: 1.05rem; }
+.couple-grandparent { margin: 2px 0 0; font-size: .85rem; font-style: italic; color: var(--color-text-soft); }
+/* Dancing Script's own "&" glyph is a stylized loop that doesn't read
+   clearly as an ampersand - every standalone/decorative "&" on the site
+   (this one, the name-splash "&", "Aditya & Toshi" in the footer, the
+   ceremony card titles, the host name) uses this plain, ordinary
+   ampersand instead, via the .amp class or a direct font-family swap. */
+.amp { font-family: Arial, Helvetica, sans-serif; font-style: normal; font-weight: 400; }
+/* for an ampersand inside italic body text (e.g. the grandparent lines) -
+   Arial next to that light italic serif reads as noticeably heavier/bold,
+   so this only cancels the italic slant instead of swapping fonts, which
+   fixes the odd swash shape while matching the surrounding text's weight */
+.amp-upright { font-style: normal; }
+/* "Weds" (this used to be a bare "&", styled in a plain font for
+   ampersand legibility - a real word doesn't have that problem, so it
+   matches the script font used by the names around it instead) */
+.ampersand { font-family: var(--font-script); font-weight: 600; font-size: 2.1rem; color: var(--color-gold); margin: 18px 0; }
+
+/* bold, highlighted, blinking so a visitor can't miss that there's more below */
+.scroll-cue {
+  margin: 40px auto 0;
+  width: fit-content;
+  padding: 10px 22px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: #fff;
+  font-size: .9rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  border-radius: 999px;
+  box-shadow: 0 6px 18px -6px rgba(193,68,14,.7);
+  animation: scrollBlink 1.1s ease-in-out infinite;
+}
+@keyframes scrollBlink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(232,106,58,.65), 0 6px 18px -6px rgba(193,68,14,.7); }
+  50% { opacity: .45; box-shadow: 0 0 0 10px rgba(232,106,58,0), 0 6px 18px -6px rgba(193,68,14,.7); }
+}
+.scroll-arrow { width: 10px; height: 10px; border-right: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(45deg); animation: bounceDown 1.6s ease-in-out infinite; }
+@keyframes bounceDown { 0%,100% { transform: rotate(45deg) translate(0,0); opacity:.5; } 50% { transform: rotate(45deg) translate(4px,4px); opacity:1; } }
+
+/* ---------- Countdown ---------- */
+.quote { font-style: italic; font-size: 1.15rem; max-width: 30ch; margin: 0 auto 10px; color: var(--color-text); }
+.wedding-date { font-family: var(--font-display); letter-spacing: 2px; font-size: .95rem; color: var(--color-primary-dark); margin: 0 0 28px; }
+.countdown { display: flex; justify-content: center; gap: 14px; }
+.countdown-unit {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: 14px 8px;
+  min-width: 62px;
+  box-shadow: 0 8px 18px -10px rgba(120,60,20,.25);
+}
+.countdown-unit span { display: block; font-family: var(--font-display); font-size: 1.5rem; color: var(--color-primary); }
+.countdown-unit small { font-size: .62rem; letter-spacing: 1.5px; color: var(--color-text-soft); text-transform: uppercase; }
+
+/* ---------- Film reel ("Our Beautiful Moments") ----------
+   A tilted strip of 35mm-style film that scrolls by on its own. Every
+   cell is 240px wide (a multiple of the 24px sprocket-hole tile) so the
+   holes stay lined up with the frames as the track slides. The cell list
+   is rendered twice back-to-back, and the track slides exactly half its
+   width, so the loop never visibly jumps. */
+.gallery-section { overflow: hidden; }
+.film-reel {
+  margin: 34px -26px 6px;               /* run edge to edge of the card */
+  padding: 14px 0 26px;
+  transform: perspective(800px) rotateX(9deg) rotateZ(-3deg) scale(1.04);
+  transform-origin: 50% 60%;
+  filter: drop-shadow(0 20px 12px rgba(40,25,10,.38));
+}
+.film-strip { overflow: hidden; background: #0f0f0f; }
+.film-track {
+  display: flex;
+  width: max-content;
+  /* the slide is driven by JS (initFilmReel) so it keeps running when the
+     phone disables CSS animations (reduce motion / low power) */
+  will-change: transform;
+}
+.film-cell {
+  position: relative;
+  flex: 0 0 240px;
+  width: 240px;
+  padding: 32px 12px;
+  background: #0f0f0f;
+}
+.film-cell::before,
+.film-cell::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Crect x='7' y='1' width='10' height='10' rx='2.5' fill='%23f3ecd8'/%3E%3C/svg%3E") repeat-x;
+}
+.film-cell::before { top: 10px; }
+.film-cell::after { bottom: 10px; }
+.film-cell > img,
+.film-frame { display: block; width: 216px; height: 168px; }
+/* an upright photo: shown whole (face and body) over a blurred copy of itself */
+.film-frame { position: relative; overflow: hidden; background: #222; }
+.film-frame img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-frame .film-bg { object-fit: cover; filter: blur(10px) brightness(.8); transform: scale(1.15); }
+.film-frame .film-fg { object-fit: contain; }
+.film-cell > img {
+  display: block;
+  width: 216px;
+  height: 168px;
+  object-fit: cover;
+  object-position: 50% 30%;
+  background: #222;
+}
+
+.gallery-caption {
+  margin: 8px 0 2px;
+  font-size: 1.55rem;
+  color: var(--color-primary-dark);
+  text-align: center;
+}
+
+/* ---------- Venue ---------- */
+.venue-mobile { margin: -12px auto 20px; font-size: .92rem; letter-spacing: .6px; color: var(--color-text-soft); }
+.venue-card { margin-top: 20px; }
+.venue-illustration { width: 100px; margin: 0 auto 10px; color: var(--color-gold); }
+.venue-name { font-family: var(--font-script); font-size: 1.9rem; color: var(--color-primary-dark); margin: 4px 0; }
+.venue-address { font-size: .95rem; color: var(--color-text-soft); max-width: 34ch; margin: 0 auto 20px; }
+.venue-map { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-line); margin-bottom: 20px; }
+.venue-map iframe { width: 100%; height: 220px; border: 0; display: block; }
+
+/* transparent overlay so a swipe over the map keeps scrolling the page
+   (an iframe would otherwise capture the touch-drag to pan the map
+   instead) - one tap removes it and unlocks the map underneath */
+.map-tap-guard {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  margin: 0;
+  padding: 0 0 14px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.map-tap-guard span {
+  font-family: var(--font-display);
+  font-size: .68rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0,0,0,.55);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: .8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  color: #fff9ef;
+  box-shadow: 0 10px 20px -8px rgba(193,68,14,.55);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -10px rgba(193,68,14,.6); }
+.btn:active { transform: translateY(0) scale(.98); }
+
+/* ---------- Ceremonies ---------- */
+.ceremony-list { display: flex; flex-direction: column; gap: 26px; margin-top: 30px; }
+.ceremony-card {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-line);
+  padding: 30px 20px 24px;
+  text-align: center;
+  box-shadow: 0 14px 30px -16px rgba(120,60,20,.35);
+  position: relative;
+  isolation: isolate; /* scopes the scene's negative z-index to THIS card only */
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.ceremony-card::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -26px;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 26px;
+  background: var(--color-gold-soft);
+}
+.ceremony-list > .ceremony-card:first-child::before { display: none; }
+
+.ceremony-tag { font-family: var(--font-display); font-size: .65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--color-gold); margin: 0 0 6px; text-align: center; }
+.ceremony-name { font-family: var(--font-script); font-size: clamp(1.5rem, 6.35vw, 1.9rem); line-height: 1.15; margin: 0 auto 12px; max-width: var(--ceremony-title-max, 100%); color: var(--color-primary-dark); text-align: center; }
+.ceremony-subtitle {
+  font-size: clamp(.72rem, 2.95vw, .88rem);
+  font-style: italic;
+  letter-spacing: .3px;
+  margin: -6px auto 12px;
+  max-width: var(--ceremony-subtitle-max, 100%);
+  text-align: center;
+  color: var(--color-text-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.ceremony-meta { font-size: clamp(.78rem, 3.2vw, .95rem); color: var(--color-text-soft); margin: 2px 0; text-align: center; }
+.ceremony-theme-badge {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-family: var(--font-display);
+  font-size: clamp(.58rem, 2.3vw, .68rem);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: .95;
+}
+
+/* a real couple photo, shown as a small round charm on a card */
+.ceremony-photo {
+  width: 84px;
+  height: 84px;
+  margin: 16px auto 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 20px -8px rgba(60,30,20,.45);
+}
+.ceremony-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
+}
+
+/* the same deity photo used on the cover, shown as a slightly larger
+   framed charm above the title on a ceremony card (e.g. a deity
+   photo) - the source is a transparent-background cutout, not a
+   rectangular photo, so it sits on a soft cream disc via object-fit:
+   contain rather than being cropped with object-fit:cover */
+.ceremony-deity-photo {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8ec 0%, #f2e3c8 100%);
+  border: 3px solid #D9A441;
+  box-shadow: 0 8px 20px -8px rgba(60,30,20,.45);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.ceremony-deity-photo img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  display: block;
+}
+
+/* --- decorative scene layer (arch/curtain silhouette + couple silhouette)
+   sitting behind the text but above the card's gradient background --- */
+.ceremony-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ceremony-scene svg { width: 100%; height: 100%; display: block; }
+
+/* --- animated avatar badge above each card --- */
+.ceremony-avatar {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: visible;
+}
+.ceremony-avatar svg { width: 62px; height: 62px; overflow: visible; }
+
+/* a ceremony card that uses a real photo as its full background, with
+   the ceremony details overlaid directly on top of it. The card has no
+   fixed aspect-ratio - its height comes entirely from the photo itself
+   (rendered at full width, natural height) so the whole image always
+   shows with no cropping; the overlay/text are absolutely positioned on
+   top of that, rather than the photo being forced to fill a fixed box. */
+.ceremony-card--photo {
+  padding: 0;
+}
+.ceremony-bg-photo {
+  position: relative;
+  width: 100%;
+  /* no line-height:0 here - display:block on the img already removes the
+     inline-image gap, and line-height is an INHERITED property, so
+     setting it to 0 here would collapse every text line box nested
+     inside (the overlay/content are children of this element) */
+  border-radius: inherit;
+  overflow: hidden;
+}
+.ceremony-bg-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ceremony-photo-overlay {
+  display: none; /* the photo's own colors are the whole point - no dark wash over it */
+}
+.ceremony-photo-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 24px;
+  text-align: center;
+}
+/* a photo whose open space sits somewhere other than dead-center (set via
+   a per-card --photo-text-top custom property, see js/script.js) - anchor
+   the text block to that spot instead of centering it on the whole card.
+   top/bottom position offsets resolve against the container's HEIGHT
+   (unlike padding, which resolves against its width), so this is the
+   correct way to land the text reliably regardless of the card's width */
+.ceremony-card--photo-anchored .ceremony-photo-content {
+  inset: auto 0 auto 0;
+  top: var(--photo-text-top, 20%);
+  justify-content: flex-start;
+  padding-top: 0;
+}
+
+.ceremony-schedule { margin: 6px 0 2px; }
+.ceremony-schedule-item {
+  font-size: clamp(.76rem, 3.1vw, .92rem);
+  margin: 4px 0;
+  /* programme name on the left, its time on the right - every row lines up */
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  text-align: left;
+}
+.ceremony-schedule-time { white-space: nowrap; }
+.ceremony-schedule-label { font-weight: 700; }
+.ceremony-venue-line { font-size: clamp(.7rem, 2.85vw, .85rem); font-style: italic; margin: var(--venue-gap, 10px) 0 0; }
+
+/* extra-bold variant (Musical Pheras, Barat on Wheels & Reception): a
+   stronger weight on top of the usual dark/white photo-text treatment */
+.ceremony-card--extra-bold .ceremony-photo-content .ceremony-name,
+.ceremony-card--extra-bold .ceremony-photo-content .ceremony-schedule-item,
+.ceremony-card--extra-bold .ceremony-photo-content .ceremony-meta,
+.ceremony-card--extra-bold .ceremony-photo-content .ceremony-venue-line,
+.ceremony-card--extra-bold .ceremony-photo-content .ceremony-subtitle {
+  font-weight: 800;
+}
+
+/* a panel below the photo holding just the venue map + directions button
+   (used when a ceremony has venueMap - e.g. Manglik Programme). It's a
+   real interactive widget, not photo-overlay text, so it stays in its own
+   plain card area rather than being laid over the image. */
+.ceremony-bg-photo--top-only { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.ceremony-extra {
+  background: var(--color-card);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: 20px 22px 24px;
+  text-align: center;
+}
+.ceremony-venue-map { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-line); margin-bottom: 16px; }
+.ceremony-venue-map iframe { width: 100%; height: 180px; border: 0; display: block; }
+.ceremony-directions-btn { width: 100%; }
+
+.ceremony-schedule-groups { margin: 4px 0 0; }
+.ceremony-schedule-group { margin: 0 0 14px; }
+.ceremony-schedule-group:last-of-type { margin-bottom: 0; }
+.ceremony-schedule-date {
+  font-family: var(--font-display);
+  font-size: clamp(.64rem, 2.6vw, .78rem);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 6px;
+}
+.ceremony-photo-content .ceremony-schedule-date {
+  color: #FCE7B0 !important;
+  text-shadow: 0 0 8px rgba(0,0,0,.85), 0 1px 2px rgba(0,0,0,.9);
+}
+.ceremony-card--photo-dark .ceremony-photo-content .ceremony-schedule-date {
+  color: #4A2170 !important;
+  text-shadow: 0 1px 2px rgba(255,255,255,1), 0 0 8px rgba(255,255,255,.8);
+}
+
+/* a card whose overlay carries a LOT of text (multi-date schedule, e.g.
+   Manglik Programme) - tighten sizing/spacing throughout so it still
+   fits inside the photo's open space without spilling onto the artwork */
+.ceremony-card--photo-compact .ceremony-photo-content .ceremony-name {
+  font-size: clamp(1.25rem, 5.15vw, 1.55rem);
+  margin-bottom: 8px;
+}
+.ceremony-card--photo-compact .ceremony-schedule-groups { margin-top: 0; }
+.ceremony-card--photo-compact .ceremony-schedule-group { margin-bottom: 9px; }
+.ceremony-card--photo-compact .ceremony-schedule-date { font-size: clamp(.52rem, 2.1vw, .64rem); margin-bottom: 2px; }
+.ceremony-card--photo-compact .ceremony-schedule-item { font-size: clamp(.62rem, 2.5vw, .76rem); margin: 0; line-height: 1.4; }
+.ceremony-card--photo-compact .ceremony-venue-line { font-size: clamp(.6rem, 2.45vw, .74rem); margin-top: 8px; max-width: 68%; line-height: 1.35; }
+
+/* an even denser variant for a card with many dated groups (Manglik
+   Programme with four dates) - smaller type and tighter gaps so the whole
+   schedule still ends above the artwork at the bottom of the photo */
+.ceremony-card--photo-dense .ceremony-photo-content .ceremony-name { font-size: clamp(1.15rem, 4.7vw, 1.4rem); margin-bottom: 9px; }
+.ceremony-card--photo-dense .ceremony-schedule-groups { margin-left: -5%; margin-right: -5%; }
+.ceremony-card--photo-dense .ceremony-schedule-group { margin-bottom: 8px; }
+.ceremony-card--photo-dense .ceremony-schedule-date { font-size: clamp(.52rem, 2.1vw, .62rem); margin-bottom: 2px; }
+.ceremony-card--photo-dense .ceremony-schedule-item { font-size: clamp(.62rem, 2.6vw, .76rem); line-height: 1.35; gap: 28px; }
+.ceremony-card--photo-dense .ceremony-venue-line { font-size: clamp(.62rem, 2.6vw, .76rem); margin-top: 8px; }
+@media (max-width: 345px) {
+  .ceremony-card--photo-dense .ceremony-photo-content .ceremony-name { margin-bottom: 5px; }
+  .ceremony-card--photo-dense .ceremony-schedule-group { margin-bottom: 4px; }
+  .ceremony-card--photo-dense .ceremony-schedule-date { font-size: .5rem; margin-bottom: 0; }
+  .ceremony-card--photo-dense .ceremony-schedule-item { font-size: .58rem; line-height: 1.25; gap: 20px; }
+  .ceremony-card--photo-dense .ceremony-venue-line { font-size: .58rem; margin-top: 3px; }
+}
+
+/* --- default (dark-photo) treatment, e.g. Sangeet's night scene ---
+   !important: these must win over the .theme-* text-color rules, which
+   are more specific (card+theme+element) and would otherwise show the
+   theme's ink-on-light colors instead of these overlay-on-photo colors.
+   No dark panel behind the text (the photo's colors show fully), so a
+   strong layered glow around each letter does the contrast work instead -
+   reads fine over both the light and dark parts of a photo. */
+.ceremony-photo-content .ceremony-tag {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.4);
+  color: #FCE7B0 !important;
+  font-weight: 700;
+  text-shadow: none;
+}
+.ceremony-photo-content .ceremony-name {
+  color: #fff !important;
+  text-shadow: 0 0 14px rgba(0,0,0,.8), 0 0 6px rgba(0,0,0,.85), 0 2px 6px rgba(0,0,0,.9);
+}
+.ceremony-photo-content .ceremony-meta,
+.ceremony-photo-content .ceremony-schedule-item,
+.ceremony-photo-content .ceremony-venue-line,
+.ceremony-photo-content .ceremony-subtitle {
+  color: #fff !important;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.9), 0 1px 3px rgba(0,0,0,.9);
+}
+.ceremony-photo-content .ceremony-theme-badge {
+  color: #fff !important;
+  background: rgba(0,0,0,.35);
+  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+
+/* small label right above a theme badge, e.g. "DRESS CODE" over the pill */
+.ceremony-theme-heading {
+  display: block;
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(.6rem, 2.5vw, .72rem);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff !important;
+  text-shadow: 0 0 10px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9);
+}
+.ceremony-theme-heading + .ceremony-theme-badge { margin-top: 6px; }
+.ceremony-card--photo-dark .ceremony-theme-heading {
+  color: #35134F !important;
+  text-shadow: 0 1px 3px rgba(255,255,255,1), 0 0 12px rgba(255,255,255,.8);
+}
+
+/* --- light-photo treatment: dark ink + white pills/halo, for any card
+   with darkText:true in config.js (Haldi, Pheras, Barat & Reception all
+   have a pale/open patch in their photo, unlike Sangeet's night sky) --- */
+.ceremony-card--photo-dark .ceremony-photo-content .ceremony-tag {
+  background: rgba(255,255,255,.88);
+  color: #2A1240 !important;
+  border: 2px solid #4A2170;
+}
+.ceremony-card--photo-dark .ceremony-photo-content .ceremony-name {
+  color: #2A1240 !important;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(255,255,255,1), 0 0 16px rgba(255,255,255,.8);
+}
+.ceremony-card--photo-dark .ceremony-photo-content .ceremony-meta,
+.ceremony-card--photo-dark .ceremony-photo-content .ceremony-schedule-item,
+.ceremony-card--photo-dark .ceremony-photo-content .ceremony-venue-line,
+.ceremony-card--photo-dark .ceremony-photo-content .ceremony-subtitle {
+  color: #35134F !important;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(255,255,255,1), 0 0 12px rgba(255,255,255,.8);
+}
+.ceremony-card--photo-dark .ceremony-photo-content .ceremony-theme-badge {
+  color: #2A1240 !important;
+  font-weight: 700;
+  background: rgba(255,255,255,.88);
+  border: 2px solid #4A2170;
+  box-shadow: 0 2px 10px rgba(0,0,0,.2);
+  text-shadow: none;
+}
+
+/* theme: Haldi Carnival - lavender */
+.ceremony-card.theme-lavender {
+  background: linear-gradient(165deg, #FBF4FF 0%, #E7D0FA 55%, #C9A3EE 100%);
+  border-color: #D9BFF2;
+}
+.ceremony-card.theme-lavender .ceremony-tag { color: #9457C7; }
+.ceremony-card.theme-lavender .ceremony-name { color: #5B2C82; }
+.ceremony-card.theme-lavender .ceremony-meta { color: #6B4A85; }
+.ceremony-card.theme-lavender .ceremony-theme-badge { color: #5B2C82; background: rgba(255,255,255,.5); }
+.ceremony-card.theme-lavender .ceremony-avatar {
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #EEDBFA 55%, #C9A3EE 100%);
+  box-shadow: 0 10px 22px -10px rgba(120,60,170,.5), inset 0 2px 5px rgba(255,255,255,.7);
+}
+@keyframes bloomPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.09) rotate(5deg); }
+}
+.avatar-haldiCarnival svg { animation: bloomPulse 3.2s ease-in-out infinite; }
+
+/* theme: Engagement & Sangeet - dark */
+.ceremony-card.theme-dark {
+  background:
+    radial-gradient(1.6px 1.6px at 18% 22%, #fff 60%, transparent),
+    radial-gradient(1.6px 1.6px at 76% 16%, #fff 60%, transparent),
+    radial-gradient(1.2px 1.2px at 42% 68%, #fff 60%, transparent),
+    radial-gradient(1.6px 1.6px at 88% 58%, #fff 60%, transparent),
+    radial-gradient(1.2px 1.2px at 58% 40%, #fff 60%, transparent),
+    radial-gradient(1.2px 1.2px at 8% 70%, #fff 60%, transparent),
+    linear-gradient(165deg, #171426 0%, #221e3a 55%, #2f2848 100%);
+  border-color: #3a3452;
+}
+.ceremony-card.theme-dark .ceremony-tag { color: #E8C766; }
+.ceremony-card.theme-dark .ceremony-name { color: #F4E6FF; }
+.ceremony-card.theme-dark .ceremony-meta { color: rgba(244,230,255,.78); }
+.ceremony-card.theme-dark .ceremony-theme-badge { color: #E8C766; background: rgba(255,255,255,.06); }
+/* on a photo card (Engagement & Sangeet), that near-transparent tint let
+   the tree behind it show straight through - more specific than the rule
+   above so it wins there without touching the flat-card (non-photo)
+   version or any other theme's photo badge (e.g. Haldi's lavender one) */
+.ceremony-card.theme-dark .ceremony-photo-content .ceremony-theme-badge {
+  background: rgba(10, 9, 20, .85);
+}
+.ceremony-card.theme-dark .ceremony-avatar {
+  background: radial-gradient(circle at 34% 28%, #3a3560 0%, #17142a 75%);
+  box-shadow: 0 10px 22px -10px rgba(0,0,0,.65), inset 0 0 0 1px rgba(232,199,102,.25);
+}
+@keyframes discoSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.avatar-sangeetDark svg { animation: discoSpin 9s linear infinite; }
+@keyframes twinkle {
+  0%, 100% { opacity: .25; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1); }
+}
+.avatar-sangeetDark .sparkle-a { animation: twinkle 1.8s ease-in-out infinite; transform-origin: center; }
+.avatar-sangeetDark .sparkle-b { animation: twinkle 1.8s ease-in-out infinite .9s; transform-origin: center; }
+
+/* theme: Pheras - sacred fire */
+.ceremony-card.theme-fire {
+  background: linear-gradient(165deg, #EA9257 0%, #C1440E 55%, #7A1F2B 100%);
+  border-color: #a8431f;
+}
+.ceremony-card.theme-fire .ceremony-tag { color: #FFE3B0; }
+.ceremony-card.theme-fire .ceremony-name { color: #FFF6E8; }
+.ceremony-card.theme-fire .ceremony-meta { color: rgba(255,246,232,.88); }
+.ceremony-card.theme-fire .ceremony-avatar {
+  background: radial-gradient(circle at 34% 30%, #ffe3b0 0%, #C1440E 75%);
+  box-shadow: 0 10px 22px -10px rgba(122,31,43,.55), inset 0 2px 5px rgba(255,255,255,.35);
+}
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) rotate(0deg); }
+  30% { transform: scaleY(1.1) rotate(-3deg); }
+  60% { transform: scaleY(.92) rotate(2deg); }
+}
+.avatar-pheras .flame, .avatar-pheras .flame-inner {
+  animation: flameFlicker 1.5s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* theme: Barat & Reception - royal gold */
+.ceremony-card.theme-royal {
+  background: linear-gradient(165deg, #D9AE49 0%, #7A1F2B 62%, #4a1420 100%);
+  border-color: #8a6a2a;
+}
+.ceremony-card.theme-royal .ceremony-tag { color: #FCE7B0; }
+.ceremony-card.theme-royal .ceremony-name { color: #FFF7E6; }
+.ceremony-card.theme-royal .ceremony-meta { color: rgba(255,247,230,.88); }
+.ceremony-card.theme-royal .ceremony-avatar {
+  background: radial-gradient(circle at 34% 30%, #fbe7ab 0%, #7A1F2B 78%);
+  box-shadow: 0 10px 22px -10px rgba(122,31,43,.55), inset 0 2px 5px rgba(255,255,255,.35);
+}
+@keyframes bellSwing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(7deg); }
+  75% { transform: rotate(-7deg); }
+}
+.avatar-baratReception .bell { animation: bellSwing 2.6s ease-in-out infinite; transform-origin: 50% 15%; }
+@keyframes rayPulse {
+  0%, 100% { opacity: .55; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+.avatar-baratReception .burst-rays { animation: rayPulse 2.1s ease-in-out infinite; transform-origin: center; }
+
+/* ---------- Couple photo: a tilted, marigold-pinned photo print ---------- */
+.polaroid {
+  position: relative;
+  z-index: 0; /* keeps the two paper layers below inside this photo */
+  width: 74%;
+  max-width: 290px;
+  margin: 30px auto 10px;
+  padding: 12px 12px 0;
+  transform: rotate(-2.5deg);
+}
+/* the paper: a gold print peeking out behind (::before) and the white
+   print the photo sits on (::after) - both drawn under the photo */
+.polaroid::before,
+.polaroid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 4px;
+}
+.polaroid::before {
+  background: var(--color-gold-soft);
+  transform: rotate(6deg);
+  box-shadow: 0 10px 24px -14px rgba(90,30,15,.4);
+}
+.polaroid::after {
+  background: #fffdf9;
+  box-shadow: 0 2px 4px rgba(60,30,10,.12), 0 22px 40px -16px rgba(90,30,15,.45);
+}
+.polaroid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 2px;
+}
+.polaroid figcaption {
+  font-size: 1.7rem;
+  color: var(--color-primary-dark);
+  padding: 8px 0 12px;
+}
+.polaroid-pin {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 2px rgba(90,30,10,.35));
+}
+
+/* ---------- Footer ---------- */
+.footer-section { background: linear-gradient(160deg, var(--color-primary-dark), #4a1420); color: #f6e6d2; }
+.footer-names { font-size: 2.2rem; margin: 0 0 6px; color: #fbe6b8; }
+.divider { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--color-gold-light); margin: 6px 0 22px; font-size: .8rem; }
+.divider span { width: 40px; height: 1px; background: var(--color-gold-light); opacity: .6; }
+
+.footer-block { margin: 0 0 30px; }
+.footer-block:last-child { margin-bottom: 0; }
+.footer-block-title {
+  font-family: var(--font-display);
+  font-size: .72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  margin: 0 0 12px;
+}
+.footer-list { list-style: none; padding: 0; margin: 0; font-size: .95rem; line-height: 1.9; opacity: .92; }
+.footer-lines { font-size: .95rem; line-height: 1.7; opacity: .92; }
+.footer-lines p { margin: 0; }
+.footer-mobiles { margin: 10px 0 0; font-size: .88rem; letter-spacing: .5px; opacity: .85; }
+.footer-invitation-name { font-family: var(--font-script); font-size: 1.4rem; color: #fbe6b8; margin: 0 0 6px; }
+.footer-block-invitation { padding-top: 12px; border-top: 1px solid rgba(246,223,169,.25); }
+
+/* "Our Establishments" - a quieter, compact block at the very end */
+.footer-block-establishments { margin-top: -10px; }
+.footer-block-establishments .footer-block-title { font-size: .62rem; letter-spacing: 1.5px; margin-bottom: 6px; opacity: .8; }
+.footer-block-establishments .footer-list { font-size: .8rem; line-height: 1.5; opacity: .7; }
+
+/* the maker's credit line at the very bottom */
+.footer-credit {
+  margin: 34px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(246,223,169,.18);
+  font-size: .78rem;
+  letter-spacing: .5px;
+  opacity: .65;
+}
+.footer-credit-heart { font-size: .72rem; }
+
+/* the kids' "Child Request" note, now its own block at the top of the
+   footer (above R.S.V.P.) - plenty of room here, unlike on the Manglik
+   photo card, so this can be a normal comfortable size */
+.footer-child-request-message { font-size: .95rem; font-style: italic; line-height: 1.7; opacity: .92; margin: 0 0 12px; }
+.footer-child-request-names { font-family: var(--font-script); font-weight: 600; font-size: 1.3rem; color: #fbe6b8; margin: 0; }
+
+/* ---------------------------------------------------------------------
+   AUDIO TOGGLE (fixed to the card via transform trick on .app-frame)
+   --------------------------------------------------------------------- */
+.audio-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 25;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  color: #fff9ef;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 20px -8px rgba(193,68,14,.6);
+  cursor: pointer;
+}
+.audio-toggle svg { width: 22px; height: 22px; }
+.audio-toggle .icon-off { display: none; }
+.audio-toggle.is-muted .icon-on { display: none; }
+.audio-toggle.is-muted .icon-off { display: block; }
+
+/* ---------------------------------------------------------------------
+   RESPONSIVE TWEAKS
+   --------------------------------------------------------------------- */
+@media (min-width: 400px) {
+}
+
+@media (min-width: 700px) {
+  .section-title { font-size: 2.7rem; }
+  .couple-name { font-size: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal, .seal-btn, .scroll-arrow, .scroll-cue, .toran-strand { animation: none !important; }
+  /* the film reel is deliberately NOT stopped here: it is the content of its
+     section, and a phone with "remove animations" / battery saver on would
+     otherwise see a frozen strip. It is a slow, gentle drift. */
+  .section { transition: none; }
+}
